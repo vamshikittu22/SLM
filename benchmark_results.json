@@ -1,0 +1,210 @@
+{
+  "qwen2.5-coder:3b": {
+    "model": "qwen2.5-coder:3b",
+    "timestamp": "2026-03-04 17:36:58",
+    "results": [
+      {
+        "prompt_num": 1,
+        "prompt": "Write a Python function to check if a number is prime.",
+        "response": "Here's a Python function to check if a number is prime:\n\n```python\ndef is_prime(n):\n    \"\"\"Check if a number is prime.\"\"\"\n    if n <= 1:\n        return False\n    elif n <= 3:\n        return True\n    elif n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```\n\nThis function `is_prime(n)` takes an integer `n` as input and returns `True` if `n` is a prime number, and `False` otherwise. It first handles edge cases for numbers less than or equal to 1, which are not prime. Then, it checks divisibility by 2 and 3, which are the smallest prime numbers. For numbers greater than 3, it uses a loop to check divisibility starting from 5, incrementing by 6 each time (to skip even numbers and multiples of 3). If any divisor is found, the number is not prime. If no divisors are found",
+        "tokens_generated": 256,
+        "latency_sec": 30.77,
+        "tokens_per_sec": 10.6,
+        "status": "success"
+      },
+      {
+        "prompt_num": 2,
+        "prompt": "Explain the difference between a list and a tuple in Python.",
+        "response": "In Python, a list and a tuple are both used to store collections of items, but they have some key differences in terms of functionality and mutability.\n\nA list is an ordered collection of items that can be modified. Lists are mutable, meaning that you can change the contents of a list after it has been created. This includes adding, removing, or modifying elements. Lists are defined using square brackets and can contain elements of different data types.\n\nHere's a simple example of a list in Python:\n```python\n# Defining a list\nmy_list = [1, 'apple', 3.14, True]\n\n# Modifying the list\nmy_list.append('banana')  # Adding an element to the list\nmy_list[1] = 'orange'     # Changing an element in the list\n\nprint(my_list)\n```\n\nA tuple, on the other hand, is an ordered collection of items that cannot be modified after it has been created. Tuples are immutable, meaning that once a tuple is created, its elements cannot be changed, added, or removed. Tuples are defined using parentheses and can also contain elements of different data types.\n\nHere's an example of a tuple in Python:\n```python\n# Defining a tuple\nmy_tuple",
+        "tokens_generated": 256,
+        "latency_sec": 25.54,
+        "tokens_per_sec": 10.7,
+        "status": "success"
+      },
+      {
+        "prompt_num": 3,
+        "prompt": "Write a JavaScript function to reverse a string.",
+        "response": "Certainly! You can reverse a string in JavaScript using several methods. Here are a few common approaches:\n\n### Method 1: Using the `split`, `reverse`, and `join` methods\n\n```javascript\nfunction reverseString(str) {\n  return str.split('').reverse().join('');\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 2: Using a loop\n\n```javascript\nfunction reverseString(str) {\n  let reversed = '';\n  for (let i = str.length - 1; i >= 0; i--) {\n    reversed += str[i];\n  }\n  return reversed;\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 3: Using the `reduce` method\n\n```javascript\nfunction reverseString(str) {\n  return str.split('').reduce((acc, char) => char + acc, '');\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 4: Using the `Array.from` method\n\n```javascript\nfunction reverseString(str) {\n  return Array.from(str).reduce((acc, char) => char + acc, '');\n}\n\n// Example",
+        "tokens_generated": 256,
+        "latency_sec": 27.04,
+        "tokens_per_sec": 9.93,
+        "status": "success"
+      },
+      {
+        "prompt_num": 4,
+        "prompt": "What is a REST API? Explain briefly.",
+        "response": "REST API stands for Representational State Transfer Application Programming Interface. It is a set of rules and protocols for building web services that allow different software applications to communicate with each other over the internet. A REST API uses a uniform set of verbs (such as GET, POST, PUT, DELETE) to interact with resources. Resources are identified by a unique URI (Uniform Resource Identifier), and the API provides a way to retrieve, create, update, or delete these resources. REST APIs are widely used to build web applications, APIs for mobile applications, and other web-based services.",
+        "tokens_generated": 115,
+        "latency_sec": 11.93,
+        "tokens_per_sec": 10.66,
+        "status": "success"
+      },
+      {
+        "prompt_num": 5,
+        "prompt": "Write a SQL query to find duplicate emails in a users table.",
+        "response": "To find duplicate emails in a `users` table, you can use a subquery to identify emails that appear more than once. Here's a SQL query that accomplishes this:\n\n```sql\nSELECT email\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;\n```\n\nThis query works by:\n\n1. Grouping the table by the `email` column.\n2. Using the `HAVING` clause to filter out groups (emails) that have a count greater than 1, indicating a duplicate email.\n\nMake sure that the `email` column is indexed if the table is large, as this can improve query performance.",
+        "tokens_generated": 131,
+        "latency_sec": 13.03,
+        "tokens_per_sec": 11.23,
+        "status": "success"
+      },
+      {
+        "prompt_num": 6,
+        "prompt": "Explain what a closure is in JavaScript with an example.",
+        "response": "In JavaScript, a closure is a function that has access to its own scope, the scope of its parent function, and the global scope. It captures and retains access to variables from the scope in which it was defined even after that scope has finished executing.\n\nHere's an example to illustrate how closures work in JavaScript:\n\n```javascript\nfunction outerFunction() {\n  let message = 'Hello, World!';\n\n  function innerFunction() {\n    console.log(message);\n  }\n\n  return innerFunction;\n}\n\n// We call outerFunction, which returns the innerFunction\nlet closureFunction = outerFunction();\n\n// We can now call the closureFunction to access the captured variable 'message'\nclosureFunction(); // Output: Hello, World!\n```\n\nIn this example, `outerFunction` defines a variable `message` and a nested function `innerFunction`. `innerFunction` has access to the `message` variable, even though `outerFunction` has finished executing. This is possible because of the closure - `innerFunction` \"clings\" to the `message` variable from its parent function.\n\nThis concept of closures is often used in various scenarios, such as creating private variables in functions, implementing modules in JavaScript, and creating higher-order functions.",
+        "tokens_generated": 250,
+        "latency_sec": 24.56,
+        "tokens_per_sec": 10.76,
+        "status": "success"
+      },
+      {
+        "prompt_num": 7,
+        "prompt": "Write a Python class for a simple stack data structure.",
+        "response": "Here's a simple Python class for a stack data structure:\n\n```python\nclass Stack:\n    def __init__(self):\n        # Initialize an empty list to store stack items\n        self.items = []\n\n    def push(self, item):\n        # Add an item to the top of the stack\n        self.items.append(item)\n\n    def pop(self):\n        # Remove and return the top item from the stack\n        if self.is_empty():\n            raise IndexError(\"pop from empty stack\")\n        return self.items.pop()\n\n    def peek(self):\n        # Return the top item from the stack without removing it\n        if self.is_empty():\n            raise IndexError(\"peek from empty stack\")\n        return self.items[-1]\n\n    def is_empty(self):\n        # Check if the stack is empty\n        return len(self.items) == 0\n\n    def size(self):\n        # Return the number of items in the stack\n        return len(self.items)\n\n    def clear(self):\n        # Remove all items from the stack\n        self.items = []\n\n    def __str__(self):\n        # Return a string representation of the stack\n        return str(self.items)\n```\n\n### Explanation:\n\n- **Initialization**: The stack is initialized as an empty list.\n- **Push**: Adds",
+        "tokens_generated": 256,
+        "latency_sec": 25.28,
+        "tokens_per_sec": 10.79,
+        "status": "success"
+      },
+      {
+        "prompt_num": 8,
+        "prompt": "What is the difference between HTTP GET and POST?",
+        "response": "HTTP GET and POST are two of the most commonly used methods for sending data over the internet using the Hypertext Transfer Protocol (HTTP). Here is a brief explanation of the differences between them:\n\nHTTP GET:\n\n- Requests data from a specified resource.\n- Uses the GET method to retrieve data from a server.\n- Data is sent in the URL as query parameters.\n- Can be bookmarked or cached.\n- Is considered a safe method as it does not modify any data on the server.\n\nHTTP POST:\n\n- Submits data to be processed to a server.\n- Uses the POST method to send data to a server.\n- Data is sent in the request body of the HTTP message.\n- Cannot be bookmarked or cached.\n- May cause side effects on the server, as it modifies data.\n- Typically used for creating or updating data on the server.\n\nThe key differences between HTTP GET and POST are:\n\n1. Data transfer mechanism: GET transfers data in the URL as query parameters, while POST transfers data in the request body.\n\n2. Data modification: GET does not modify any data on the server, while POST may modify data.\n\n3. Caching and bookmarking: GET can be bookmarked or cached, while POST cannot.\n\n4. Use cases: GET is typically used for",
+        "tokens_generated": 256,
+        "latency_sec": 26.02,
+        "tokens_per_sec": 10.4,
+        "status": "success"
+      },
+      {
+        "prompt_num": 9,
+        "prompt": "Write a bash script to count the number of files in a directory.",
+        "response": "Certainly! You can create a simple bash script to count the number of files in a directory using the `find` command. Here's a basic example:\n\n```bash\n#!/bin/bash\n\n# Check if a directory is provided as an argument\nif [ $# -ne 1 ]; then\n  echo \"Usage: $0 <directory>\"\n  exit 1\nfi\n\n# Get the directory from the first argument\ndirectory=$1\n\n# Check if the provided argument is a valid directory\nif [ ! -d \"$directory\" ]; then\n  echo \"Error: $directory is not a valid directory.\"\n  exit 1\nfi\n\n# Count the number of files in the directory\nfile_count=$(find \"$directory\" -maxdepth 1 -type f | wc -l)\n\n# Output the result\necho \"The number of files in $directory is: $file_count\"\n```\n\n### How to Use the Script\n\n1. Save the script to a file, for example, `count_files.sh`.\n2. Make the script executable by running: `chmod +x count_files.sh`.\n3. Run the script with a directory as an argument: `./count_files.sh /path/to/directory`.\n\nThis script will output the number of files in",
+        "tokens_generated": 256,
+        "latency_sec": 33.45,
+        "tokens_per_sec": 8.03,
+        "status": "success"
+      },
+      {
+        "prompt_num": 10,
+        "prompt": "Explain the concept of recursion with a simple example.",
+        "response": "Recursion is a programming technique where a function calls itself to solve a problem. It is a fundamental concept used in many algorithms and data structures, including sorting, searching, and tree traversal. The key idea behind recursion is to break down a complex problem into simpler subproblems, which are then solved by the same function. This process continues until the base case is reached, at which point the recursion stops and the solution is returned.\n\nHere's a simple example to illustrate the concept of recursion:\n\n### Example: Calculating Factorials\n\nFactorial of a non-negative integer \\( n \\) (denoted as \\( n! \\)) is the product of all positive integers less than or equal to \\( n \\). The factorial is defined as:\n\n- \\( 0! = 1 \\)\n- For \\( n > 0 \\), \\( n! = n \\times (n-1) \\times (n-2) \\times \\ldots \\times 1 \\)\n\n### Recursive Function to Calculate Factorial\n\nWe can implement the factorial function using recursion as follows:\n\n```python\ndef factorial(n):\n    # Base case: if n is 0, return 1\n    if n == 0:\n        return 1\n    else:\n        # Recursive",
+        "tokens_generated": 256,
+        "latency_sec": 30.57,
+        "tokens_per_sec": 8.82,
+        "status": "success"
+      }
+    ],
+    "summary": {
+      "total_prompts": 10,
+      "successful": 10,
+      "success_rate": 100.0,
+      "avg_tokens_per_sec": 10.19,
+      "avg_latency_sec": 24.82,
+      "total_tokens_generated": 2288
+    }
+  },
+  "qwen2.5-coder:3b-16k": {
+    "model": "qwen2.5-coder:3b-16k",
+    "timestamp": "2026-03-04 18:07:09",
+    "results": [
+      {
+        "prompt_num": 1,
+        "prompt": "Write a Python function to check if a number is prime.",
+        "response": "Here's a simple Python function to check if a number is prime:\n\n```python\ndef is_prime(n):\n    \"\"\"Check if a number is prime.\n\n    A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\n    \n    Args:\n    n (int): The number to check for primality.\n\n    Returns:\n    bool: True if n is prime, False otherwise.\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```\n\n### Explanation:\n\n1. **Initial Checks**:\n   - If `n` is less than or equal to 1, it is not prime.\n   - If `n` is 2 or 3, it is prime.\n\n2. **Divisibility by 2 and 3**:\n   - If `n` is divisible by ",
+        "tokens_generated": 256,
+        "latency_sec": 29.77,
+        "tokens_per_sec": 9.14,
+        "status": "success"
+      },
+      {
+        "prompt_num": 2,
+        "prompt": "Explain the difference between a list and a tuple in Python.",
+        "response": "In Python, both lists and tuples are used to store collections of items, but they have some important differences:\n\n1. **Mutability**:\n   - **List**: Lists are mutable, meaning that you can change, add, or remove elements after they are created.\n   - **Tuple**: Tuples are immutable, meaning that once a tuple is created, its elements cannot be changed, added, or removed.\n\n2. **Syntax**:\n   - **List**: Lists are created using square brackets `[]`, and elements are separated by commas.\n   - **Tuple**: Tuples are created using parentheses `()`, and elements are also separated by commas.\n\n3. **Performance**:\n   - **List**: Lists are more flexible and dynamic. They have more methods and operations available, which can make them more suitable for situations where you need to frequently modify the collection.\n   - **Tuple**: Tuples are generally more lightweight and efficient in terms of memory usage. They are often used when you need to pass a collection of values as an argument to a function or when you want to ensure that the values cannot be changed.\n\n4. **Use Cases**:\n   - **List**: Use lists when you need to store a collection of items that may change over time, such",
+        "tokens_generated": 256,
+        "latency_sec": 28.38,
+        "tokens_per_sec": 9.55,
+        "status": "success"
+      },
+      {
+        "prompt_num": 3,
+        "prompt": "Write a JavaScript function to reverse a string.",
+        "response": "Certainly! You can create a JavaScript function to reverse a string in several ways. Here are a few common methods:\n\n### Method 1: Using the `split`, `reverse`, and `join` methods\n\n```javascript\nfunction reverseString(str) {\n  return str.split('').reverse().join('');\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 2: Using a `for` loop\n\n```javascript\nfunction reverseString(str) {\n  let reversed = '';\n  for (let i = str.length - 1; i >= 0; i--) {\n    reversed += str[i];\n  }\n  return reversed;\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 3: Using the `reduce` method\n\n```javascript\nfunction reverseString(str) {\n  return str.split('').reduce((acc, char) => char + acc, '');\n}\n\n// Example usage:\nconsole.log(reverseString(\"hello\")); // Output: \"olleh\"\n```\n\n### Method 4: Using recursion\n\n```javascript\nfunction reverseString(str) {\n  if (str === '') return '';\n  return reverseString(str.slice(1)) + str[",
+        "tokens_generated": 256,
+        "latency_sec": 26.68,
+        "tokens_per_sec": 10.15,
+        "status": "success"
+      },
+      {
+        "prompt_num": 4,
+        "prompt": "What is a REST API? Explain briefly.",
+        "response": "A REST API, or Representational State Transfer Application Programming Interface, is a set of rules and protocols for building web applications. It allows different software applications to communicate with each other by exchanging data in a standardized format. The main characteristics of REST APIs include:\n\n1. **Stateless**: Each request to the API should be independent and should not rely on the state of any previous requests. This ensures that the API is scalable and can handle high loads.\n\n2. **Client-Server Architecture**: The client (the application making the request) and the server (the service providing the data) are separate entities, communicating through HTTP requests and responses.\n\n3. **Uniform Resource Identifier (URI)**: Each resource is identified by a unique URI, which allows clients to request specific data.\n\n4. **Representational State Transfer (REST)**: This is the architectural style that defines the interaction between clients and servers. It uses HTTP methods like GET, POST, PUT, and DELETE to perform different operations on resources.\n\n5. **Resource-Driven**: The API is based on the concept of resources, which are entities that can be manipulated using CRUD (Create, Read, Update, Delete) operations.\n\n6. **Hybrid Data Model**: It can use both XML and JSON to represent data,",
+        "tokens_generated": 256,
+        "latency_sec": 26.63,
+        "tokens_per_sec": 10.1,
+        "status": "success"
+      },
+      {
+        "prompt_num": 5,
+        "prompt": "Write a SQL query to find duplicate emails in a users table.",
+        "response": "To find duplicate emails in a `users` table using SQL, you can use the `GROUP BY` clause along with the `HAVING` clause to identify duplicate email addresses. Here's a sample SQL query to achieve this:\n\n```sql\nSELECT email\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;\n```\n\nThis query groups the rows by the `email` column and counts the number of occurrences of each email. The `HAVING COUNT(*) > 1` clause filters out groups that have more than one occurrence, indicating duplicate emails.",
+        "tokens_generated": 116,
+        "latency_sec": 13.0,
+        "tokens_per_sec": 10.2,
+        "status": "success"
+      },
+      {
+        "prompt_num": 6,
+        "prompt": "Explain what a closure is in JavaScript with an example.",
+        "response": "In JavaScript, a closure is a function that has access to the variables and functions that were in its lexical scope at the time it was created, even after the function has finished executing. This allows the closure to remember the state of its environment, even if it has lost access to the original variables that were used to create it.\n\nHere's an example to illustrate how closures work in JavaScript:\n\n```javascript\nfunction createCounter() {\n  let count = 0; // This variable is defined in the lexical scope of createCounter\n\n  return function() {\n    // This inner function is a closure that has access to the count variable\n    count++;\n    console.log('Count:', count);\n  };\n}\n\nconst counter1 = createCounter();\nconst counter2 = createCounter();\n\ncounter1(); // Outputs: Count: 1\ncounter1(); // Outputs: Count: 2\n\ncounter2(); // Outputs: Count: 1\n```\n\nIn this example, `createCounter` is a function that defines a variable `count` and returns an inner function. The inner function, which is the closure, has access to the `count` variable even after `createCounter` has finished executing. Each time `counter1` or `counter2` is called, it",
+        "tokens_generated": 256,
+        "latency_sec": 27.26,
+        "tokens_per_sec": 9.89,
+        "status": "success"
+      },
+      {
+        "prompt_num": 7,
+        "prompt": "Write a Python class for a simple stack data structure.",
+        "response": "Here's a simple implementation of a stack in Python:\n\n```python\nclass Stack:\n    def __init__(self):\n        # Initialize an empty list to represent the stack\n        self.items = []\n\n    def push(self, item):\n        # Add an item to the top of the stack\n        self.items.append(item)\n\n    def pop(self):\n        # Remove and return the top item from the stack\n        if self.is_empty():\n            raise IndexError(\"pop from empty stack\")\n        return self.items.pop()\n\n    def peek(self):\n        # Return the top item without removing it\n        if self.is_empty():\n            raise IndexError(\"peek from empty stack\")\n        return self.items[-1]\n\n    def is_empty(self):\n        # Check if the stack is empty\n        return len(self.items) == 0\n\n    def size(self):\n        # Return the number of items in the stack\n        return len(self.items)\n\n# Example usage:\nstack = Stack()\nstack.push(10)\nstack.push(20)\nstack.push(30)\nprint(\"Stack size:\", stack.size())\nprint(\"Top item:\", stack.peek())\nstack.pop()\nprint(\"After pop:\", stack.peek())\nprint(\"Stack is empty:\", stack.is_empty())\n```\n\n### Key Features of",
+        "tokens_generated": 256,
+        "latency_sec": 35.01,
+        "tokens_per_sec": 7.67,
+        "status": "success"
+      },
+      {
+        "prompt_num": 8,
+        "prompt": "What is the difference between HTTP GET and POST?",
+        "response": "HTTP GET and HTTP POST are two fundamental methods used in the HTTP protocol for transferring data between a client and a server. They serve different purposes and have distinct behaviors and use cases.\n\nHTTP GET:\n- **Purpose**: Requests the data associated with a URI (Uniform Resource Identifier).\n- **Method**: The HTTP method used is GET.\n- **Parameters**: Data is appended to the URL as query parameters.\n- **Use Case**: Fetching data from a server (e.g., retrieving a web page).\n- **Security**: Not recommended for sending sensitive data as it can be logged and stored.\n- **Performance**: Generally faster than POST because it doesn't alter the server state.\n\nHTTP POST:\n- **Purpose**: Sends data to be processed to the server. The data is usually sent in the request body.\n- **Method**: The HTTP method used is POST.\n- **Parameters**: Data is sent in the request body.\n- **Use Case**: Sending data to create or update resources on the server (e.g., form submissions).\n- **Security**: More secure for sending sensitive data as it is not logged in the URL.\n- **Performance**: Generally slower than GET because it alters the server state.\n\nHere's a simple example of how you might use these methods in Python with the",
+        "tokens_generated": 256,
+        "latency_sec": 27.54,
+        "tokens_per_sec": 9.77,
+        "status": "success"
+      },
+      {
+        "prompt_num": 9,
+        "prompt": "Write a bash script to count the number of files in a directory.",
+        "response": "Certainly! Below is a simple Bash script that counts the number of files in a specified directory. You can modify the script to count files in different directories by changing the `directory_path` variable.\n\n```bash\n#!/bin/bash\n\n# Define the directory path\ndirectory_path=\"/path/to/your/directory\"\n\n# Check if the directory exists\nif [ -d \"$directory_path\" ]; then\n  # Count the number of files in the directory\n  file_count=$(ls -l \"$directory_path\" | wc -l)\n  \n  # Subtract 2 to exclude the directory and total lines\n  file_count=$((file_count - 2))\n  \n  # Output the result\n  echo \"Number of files in $directory_path: $file_count\"\nelse\n  echo \"Directory $directory_path does not exist.\"\nfi\n```\n\n### How to Use the Script\n\n1. Save the script to a file, for example, `count_files.sh`.\n2. Make the script executable by running: `chmod +x count_files.sh`.\n3. Run the script by executing: `./count_files.sh`.\n\n### Explanation\n\n- The script defines a variable `directory_path` which holds the path to the directory you want to count files in.\n- It checks if",
+        "tokens_generated": 256,
+        "latency_sec": 28.06,
+        "tokens_per_sec": 9.64,
+        "status": "success"
+      },
+      {
+        "prompt_num": 10,
+        "prompt": "Explain the concept of recursion with a simple example.",
+        "response": "Can you explain recursion with an example?",
+        "tokens_generated": 9,
+        "latency_sec": 1.77,
+        "tokens_per_sec": 12.01,
+        "status": "success"
+      }
+    ],
+    "summary": {
+      "total_prompts": 10,
+      "successful": 10,
+      "success_rate": 100.0,
+      "avg_tokens_per_sec": 9.81,
+      "avg_latency_sec": 24.41,
+      "total_tokens_generated": 2173
+    }
+  }
+}
